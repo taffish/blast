@@ -1,0 +1,57 @@
+#!/bin/sh
+set -eu
+
+show_help() {
+    cat <<'EOF'
+taf-blast wraps the NCBI BLAST+ command suite.
+
+Usage:
+  taf-blast <COMMAND> [ARGS...]
+
+Common search commands:
+  blastn, blastp, blastx, tblastn, tblastx
+  psiblast, rpsblast, rpstblastn, deltablast
+
+Database and utility commands:
+  makeblastdb, blastdbcmd, blast_formatter, blastdb_aliastool, blastdbcheck
+  makeprofiledb, makembindex, convert2blastmask
+  dustmasker, segmasker, windowmasker
+  update_blastdb.pl, cleanup-blastdb-volumes.py
+
+Examples:
+  taf-blast blastn -help
+  taf-blast blastp -version
+  taf-blast makeblastdb -in subjects.fa -dbtype nucl -out subjects
+  taf-blast blastn -query query.fa -db subjects -outfmt 6 -out hits.tsv
+EOF
+}
+
+case "${1:-}" in
+    "")
+        show_help
+        exit 0
+        ;;
+    -h|--help|help)
+        show_help
+        exit 0
+        ;;
+    -v|--version|version|-version)
+        blastn -version
+        exit 0
+        ;;
+    -*)
+        echo "taf-blast: BLAST+ is a command suite; pass an explicit command before options." >&2
+        echo >&2
+        show_help >&2
+        exit 2
+        ;;
+esac
+
+if ! command -v "$1" >/dev/null 2>&1; then
+    echo "taf-blast: command not found in the container: $1" >&2
+    echo >&2
+    show_help >&2
+    exit 127
+fi
+
+exec "$@"

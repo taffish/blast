@@ -1,0 +1,2 @@
+<taf-app:container:ghcr.io/taffish/blast:2.17.0-r1>
+taf-blast-entrypoint ::*ARGV*::
