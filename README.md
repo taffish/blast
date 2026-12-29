@@ -1,34 +1,33 @@
-# taf-blast
+# NCBI BLAST+
 
-TAFFISH wrapper for [NCBI BLAST+](https://blast.ncbi.nlm.nih.gov/), the
-standard command-line suite for nucleotide and protein sequence similarity
-search, local BLAST database construction, and BLAST database inspection.
+The NCBI BLAST+ suite compares biological sequences and reports similar regions.
 
-This repository packages upstream NCBI BLAST+ 2.17.0 as a TAFFISH tool app. It
-uses NCBI's official precompiled Linux release archives for each target
-architecture, verifies the archive checksums during the image build, and
-exposes the BLAST+ commands through a portable Debian 12 container image.
+> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
+
+**TAFFISH Tool** · `blast` · `2.17.0-r1` · [Upstream](https://blast.ncbi.nlm.nih.gov/) · [TAFFISH Hub](https://taffish.github.io/en/apps/blast/2.17.0-r1/)
+
+**[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
 ## Installation
 
-Install from the public TAFFISH Hub index:
+New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
+
+Container platforms: `linux/amd64`, `linux/arm64`.
 
 ```sh
 taf update
-taf install blast
-```
-
-Install the exact release:
-
-```sh
 taf install blast 2.17.0-r1
 ```
 
-For local testing before the app is published to the public index:
+## Quick Start
+
+Check the BLASTN program reference rather than the package overview.
 
 ```sh
-taf install --from .
+taf-blast-v2.17.0-r1 blastn -help
 ```
+
+Read the native usage text in the terminal. The launcher has a separate help page.
 
 ## Usage
 
@@ -88,7 +87,65 @@ command before its options:
 taf-blast blastn -query query.fa -db subjects -out hits.tsv
 ```
 
-## Package
+### TAFFISH help
+
+```sh
+taf-blast-v2.17.0-r1 --help
+```
+
+See [this release on TAFFISH Hub](https://taffish.github.io/en/apps/blast/2.17.0-r1/) for the original help and, where available, structured guides, parameters and command previews.
+
+## Inputs and Outputs
+
+For the [first example](#quick-start):
+
+- **Preparation:** Check the BLASTN program reference rather than the package overview.
+- **Check:** Read the native usage text in the terminal. The launcher has a separate help page.
+
+## Technical Details
+
+Release: [v2.17.0-r1](https://github.com/taffish/blast/tree/v2.17.0-r1) · [Package manifest](https://github.com/taffish/blast/blob/079c3933deb8f08433f057f8440bb2a8e038866d/taffish.toml) · Image: `ghcr.io/taffish/blast:2.17.0-r1`
+
+<details>
+<summary>Package overview</summary>
+
+TAFFISH wrapper for [NCBI BLAST+](https://blast.ncbi.nlm.nih.gov/), the
+standard command-line suite for nucleotide and protein sequence similarity
+search, local BLAST database construction, and BLAST database inspection.
+
+This repository packages upstream NCBI BLAST+ 2.17.0 as a TAFFISH tool app. It
+uses NCBI's official precompiled Linux release archives for each target
+architecture, verifies the archive checksums during the image build, and
+exposes the BLAST+ commands through a portable Debian 12 container image.
+
+</details>
+
+<details>
+<summary>Installation notes and alternatives</summary>
+
+Install from the public TAFFISH Hub index:
+
+```sh
+taf update
+taf install blast
+```
+
+Install the exact release:
+
+```sh
+taf install blast 2.17.0-r1
+```
+
+To test a local source checkout instead:
+
+```sh
+taf install --from .
+```
+
+</details>
+
+<details>
+<summary>Package</summary>
 
 ```text
 name: blast
@@ -98,7 +155,10 @@ kind: tool
 image: ghcr.io/taffish/blast:2.17.0-r1
 ```
 
-## Container
+</details>
+
+<details>
+<summary>Container</summary>
 
 The container image is built from `docker/Dockerfile`. It starts from
 `debian:12-slim`, downloads the official NCBI BLAST+ 2.17.0 Linux archive for
@@ -158,16 +218,10 @@ During TAFFISH Hub indexing, this smoke metadata verifies that the published
 image can be inspected, that the upstream command suite is available, and that
 a minimal local database/search workflow actually runs.
 
-## Upstream
+</details>
 
-- Project: NCBI BLAST+
-- Homepage: <https://blast.ncbi.nlm.nih.gov/>
-- Documentation: <https://www.ncbi.nlm.nih.gov/books/NBK279690/>
-- Downloads: <https://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/2.17.0/>
-- Docker image reference: <https://hub.docker.com/r/ncbi/blast>
-- Citation: Camacho et al. 2009, doi:10.1186/1471-2105-10-421
-
-## Maintainer Notes
+<details>
+<summary>Maintainer Notes</summary>
 
 Useful checks before publishing:
 
@@ -182,5 +236,28 @@ docker run --rm ghcr.io/taffish/blast:2.17.0-r1 blastn -version
 docker run --rm ghcr.io/taffish/blast:2.17.0-r1 makeblastdb -help
 ```
 
+</details>
+
+## License and Citation
+
+TAFFISH packaging: `Apache-2.0`.
+
+Upstream license information: Public Domain.
+
+### Upstream
+
+- Project: NCBI BLAST+
+- Homepage: <https://blast.ncbi.nlm.nih.gov/>
+- Documentation: <https://www.ncbi.nlm.nih.gov/books/NBK279690/>
+- Downloads: <https://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/2.17.0/>
+- Docker image reference: <https://hub.docker.com/r/ncbi/blast>
+- Citation: Camacho et al. 2009, doi:10.1186/1471-2105-10-421
+
+### Packaging and third-party terms
+
 The repository wrapper files are licensed under Apache-2.0. NCBI BLAST+ and
 third-party runtime components are distributed under their own upstream terms.
+
+### Citing TAFFISH
+
+Han K et al. [TAFFISH: shell-native command-level reproducibility for bioinformatics](https://doi.org/10.1093/bioinformatics/btag825). *Bioinformatics*. 2026;42(12):btag825.
