@@ -6,7 +6,27 @@ The NCBI BLAST+ suite compares biological sequences and reports similar regions.
 
 **TAFFISH Tool** · `blast` · `2.17.0-r1` · [Upstream](https://blast.ncbi.nlm.nih.gov/) · [TAFFISH Hub](https://taffish.github.io/en/apps/blast/2.17.0-r1/)
 
-**[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
+**[Installation](#installation) · [Data](#data-and-databases) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
+
+## What's Included
+
+**NCBI BLAST+ 2.17.0** includes 24 programs and 4 scripts. There is no `blast` executable. Use `blastn` for nucleotide searches or `blastp` for protein searches.
+
+| Task | Programs |
+| --- | --- |
+| Nucleotide and protein searches | `blastn`, `blastp` |
+| Translated searches | `blastx`, `tblastn`, `tblastx` |
+| Iterative, domain and profile searches | `psiblast`, `deltablast`, `rpsblast`, `rpstblastn` |
+| Build and inspect databases | `makeblastdb`, `blastdbcmd`, `blastdbcheck`, `blastdb_aliastool` |
+| Profiles, indexes and reports | `makeprofiledb`, `makembindex`, `blast_formatter` |
+| Sequence masking | `dustmasker`, `segmasker`, `windowmasker`, `convert2blastmask` |
+| Virtual databases (VDB) | `blastn_vdb`, `tblastn_vdb`, `blast_vdb_cmd`, `blast_formatter_vdb` |
+
+The image includes no search databases. Profile searches and VDB tools need compatible databases.
+
+**Bundled scripts.** `update_blastdb.pl` downloads databases over the network. `cleanup-blastdb-volumes.py` can delete old volumes. `legacy_blast.pl` tries to run translated commands by default. Use `--print_only` to preview them. For execution, specify `--path /opt/ncbi-blast/bin`. The taxonomy helper `get_species_taxids.sh` requires EDirect and cannot run in this image as shipped.
+
+With TAFFISH, run `taf-blast-v2.17.0-r1` alone for a command summary or `taf-blast-v2.17.0-r1 blastn -help` for BLASTN options.
 
 ## Installation
 
@@ -18,6 +38,13 @@ Container platforms: `linux/amd64`, `linux/arm64`.
 taf update
 taf install blast 2.17.0-r1
 ```
+
+## Data and Databases
+
+The quick start works offline once the image is available. The upstream helper `update_blastdb.pl --showall pretty` needs network access and only lists available databases. Check each database's license before downloading or sharing it.
+
+- **Personal installation.** Keep your database in a separate writable directory under your working directory.
+- **Site-wide installation.** An administrator can prepare one shared copy once. For ordinary users, mount it read-only at the same path in Docker, Podman or Apptainer. Specify the database path explicitly.
 
 ## Quick Start
 
@@ -165,33 +192,7 @@ The container image is built from `docker/Dockerfile`. It starts from
 the target architecture, verifies the expected MD5 checksum, and installs the
 archive under `/opt/ncbi-blast`.
 
-The image includes the core BLAST+ commands and helper scripts:
-
-```text
-blastn
-blastp
-blastx
-tblastn
-tblastx
-psiblast
-rpsblast
-rpstblastn
-deltablast
-makeblastdb
-blastdbcmd
-blast_formatter
-blastdb_aliastool
-blastdbcheck
-makeprofiledb
-makembindex
-convert2blastmask
-dustmasker
-segmasker
-windowmasker
-update_blastdb.pl
-cleanup-blastdb-volumes.py
-taf-blast-entrypoint
-```
+The internal `taf-blast-entrypoint` prints the suite summary when you run the launcher without arguments. See [What's Included](#whats-included) for the programs and bundled scripts.
 
 Runtime dependencies include CA certificates, curl, Perl, Python 3, archive
 utilities, and the shared libraries required by the official NCBI binaries.
