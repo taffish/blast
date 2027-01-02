@@ -2,9 +2,14 @@
 
 The NCBI BLAST+ suite compares biological sequences and reports similar regions.
 
-> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
+NCBI BLAST+ is developed by the [NCBI BLAST+ project](https://blast.ncbi.nlm.nih.gov/). [TAFFISH](https://taffish.com) maintains this package and its container images.
 
-**TAFFISH Tool** · `blast` · `2.17.0-r1` · [Upstream](https://blast.ncbi.nlm.nih.gov/) · [TAFFISH Hub](https://taffish.github.io/en/apps/blast/2.17.0-r1/)
+> If you find TAFFISH useful in your research, please [cite our paper](https://doi.org/10.1093/bioinformatics/btag825).
+
+**TAFFISH Tool** · `blast` · `2.17.0-r1`
+
+📖 **Usage guide** — Explore commands and parameters on [TAFFISH Hub](https://taffish.github.io/en/apps/blast/2.17.0-r1/).\
+📦 **Container images** — Available on [Docker Hub](https://hub.docker.com/r/taffish/blast) and [GHCR](https://github.com/taffish/blast/pkgs/container/blast).
 
 **[Installation](#installation) · [Data](#data-and-databases) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
