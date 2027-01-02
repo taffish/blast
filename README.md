@@ -8,7 +8,7 @@ NCBI BLAST+ is developed by the [NCBI BLAST+ project](https://blast.ncbi.nlm.nih
 
 **TAFFISH Tool** · `blast` · `2.17.0-r1`
 
-📖 **Usage guide** — Explore commands and parameters on [TAFFISH Hub](https://taffish.github.io/en/apps/blast/2.17.0-r1/).\
+📖 **Usage guide** — See how to install and use this version on [TAFFISH Hub](https://taffish.github.io/en/apps/blast/2.17.0-r1/).\
 📦 **Container images** — Available on [Docker Hub](https://hub.docker.com/r/taffish/blast) and [GHCR](https://github.com/taffish/blast/pkgs/container/blast).
 
 **[Installation](#installation) · [Data](#data-and-databases) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
